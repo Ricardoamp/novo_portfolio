@@ -1,0 +1,851 @@
+<!-- VERSION: 2.0 - VERTICAL LAYOUT FIX -->
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ricardo Amaral | Cientista de Dados</title>
+    <meta name="description"
+        content="Portfólio de Ricardo Amaral - Cientista de Dados especializado em Python, Machine Learning e Business Analytics.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Scripts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',
+                            surface: '#1e293b',
+                            accent: '#6366f1',
+                            secondary: '#10b981',
+                            muted: '#94a3b8'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['Geist Mono', 'monospace'],
+                    },
+                    animation: {
+                        'fade-up': 'fadeUp 0.8s ease-out forwards',
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        };
+
+        // Custom plugin for 3D utilities since they are not in base Tailwind
+        const style = document.createElement('style');
+        style.innerHTML = `
+            .perspective-1000 { perspective: 1000px; }
+            .group:hover .group-hover\\:rotate-y-12 { transform: rotateY(12deg); }
+            .group:hover .group-hover\\:rotate-x-6 { transform: rotateX(6deg); }
+            .translate-z-20 { transform: translateZ(20px); }
+            .transform-style-3d { transform-style: preserve-3d; }
+            .group:hover .group-hover\\:translate-x-4 { transform: translateX(1rem); }
+            .group:hover .group-hover\\:-translate-y-4 { transform: translateY(-1rem); }
+        `;
+        document.head.appendChild(style);
+
+        // Spotlight effect logic
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.spotlight-card');
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--x', `${x}px`);
+                card.style.setProperty('--y', `${y}px`);
+            });
+        });
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply bg-brand-dark text-slate-200 antialiased selection:bg-brand-accent selection:text-white;
+            }
+        }
+        @layer components {
+            .glass-panel {
+                @apply bg-white/5 backdrop-blur-xl border border-white/10;
+            }
+            .section-container {
+                @apply max-w-7xl mx-auto px-6 py-24;
+            }
+            .nav-link {
+                @apply text-sm font-medium text-brand-muted hover:text-white transition-colors duration-300;
+            }
+            .skill-card {
+                @apply glass-panel p-6 rounded-2xl hover:border-brand-accent/50 transition-all duration-500 group;
+            }
+            .project-card {
+                @apply glass-panel rounded-3xl overflow-hidden hover:border-brand-accent/30 transition-all duration-500 flex flex-col h-full;
+            }
+        }
+    </style>
+</head>
+
+<body class="overflow-x-hidden">
+
+    <!-- Background Elements -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div
+            class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-brand-accent/10 rounded-full blur-[120px] animate-blob">
+        </div>
+        <div
+            class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-brand-secondary/10 rounded-full blur-[120px] animate-blob [animation-delay:2s]">
+        </div>
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.03]">
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-full max-w-4xl px-4">
+        <div class="glass-panel rounded-full px-6 py-3 flex items-center justify-between shadow-2xl">
+            <a href="#" class="text-xl font-bold tracking-tighter text-white">RA<span
+                    class="text-brand-accent">.</span></a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#sobre-v2" class="nav-link">Sobre</a>
+                <a href="#skills" class="nav-link">Ferramentas</a>
+                <a href="#projetos" class="nav-link">Projetos</a>
+                <a href="#experiencia" class="nav-link">Experiência</a>
+                <a href="#formacao" class="nav-link">Certificações</a>
+            </div>
+
+        </div>
+    </nav>
+
+    <main class="relative z-10">
+
+        <!-- Hero Section -->
+        <section class="min-h-screen flex items-center pt-20">
+            <div class="section-container grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-8 space-y-8 animate-fade-up">
+                    <h1 class="text-6xl md:text-8xl font-extrabold tracking-tighter leading-[0.9] text-white">
+                        Ricardo <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-cyan-400">Amaral</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl text-slate-400 font-medium max-w-xl leading-relaxed">
+                        Análise de Dados | Ciência de Dados | Automações | Inteligência Artificial
+                        <br>
+                        <span class="text-slate-500 text-lg mt-4 block">Desenvolvendo projetos de dados, estatística e
+                            IA para transformar insights em decisões estratégicas.</span>
+                    </p>
+                    <div class="flex flex-wrap gap-6 pt-6">
+                        <a href="https://www.linkedin.com/in/ricardo-amp" target="_blank" class="group relative px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-2xl transition-all duration-500 shadow-[0_0_30px_rgba(37,99,235,0.3)] hover:scale-105 flex items-center gap-3">
+                            <iconify-icon icon="simple-icons:linkedin" class="text-xl"></iconify-icon>
+                            LinkedIn
+                        </a>
+                        <a href="https://github.com/Ricardoamp" target="_blank" class="group relative px-8 py-4 bg-white/5 border border-white/10 hover:bg-white/10 text-white font-bold rounded-2xl transition-all duration-500 hover:scale-105 flex items-center gap-3 overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+                            <iconify-icon icon="simple-icons:github" class="text-xl"></iconify-icon>
+                            GitHub
+                        </a>
+                    </div>
+                </div>
+                <div
+                    class="lg:col-span-4 relative group animate-fade-up [animation-delay:0.2s] w-full flex justify-center perspective-1000">
+                    <!-- 3D Decorative back plate -->
+                    <div
+                        class="absolute inset-0 bg-gradient-to-tr from-brand-accent to-cyan-400 rounded-full blur-3xl opacity-20 group-hover:opacity-40 transition-all duration-700 group-hover:scale-110">
+                    </div>
+
+                    <!-- 3D Photo Container (Circular) -->
+                    <div
+                        class="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-white/10 shadow-2xl transition-all duration-700 ease-out transform-gpu group-hover:rotate-y-12 group-hover:rotate-x-6 group-hover:scale-105 group-hover:shadow-brand-accent/30">
+                        <img src="fotos/ricardo.jpg" alt="Ricardo Amaral"
+                            class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110">
+
+                        <!-- 3D Glass overlay -->
+                        <div
+                            class="absolute inset-0 bg-gradient-to-tr from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700">
+                        </div>
+                    </div>
+
+                    <!-- Orbiting Icons -->
+                    <!-- Python -->
+                    <div
+                        class="absolute -top-4 -left-4 w-12 h-12 glass-panel rounded-full flex items-center justify-center shadow-xl animate-bounce [animation-duration:3s] z-20">
+                        <iconify-icon icon="logos:python" class="text-2xl"></iconify-icon>
+                    </div>
+                    <!-- Power BI -->
+                    <div
+                        class="absolute top-1/4 -right-6 w-12 h-12 glass-panel rounded-full flex items-center justify-center shadow-xl animate-bounce [animation-duration:4s] [animation-delay:0.5s] z-20">
+                        <iconify-icon icon="simple-icons:powerbi" class="text-2xl text-[#F2C811]"></iconify-icon>
+                    </div>
+                    <!-- Machine Learning -->
+                    <div
+                        class="absolute -bottom-4 left-0 w-12 h-12 glass-panel rounded-full flex items-center justify-center shadow-xl animate-bounce [animation-duration:3.5s] [animation-delay:1s] z-20">
+                        <iconify-icon icon="simple-icons:scikitlearn" class="text-2xl text-[#F7931E]"></iconify-icon>
+                    </div>
+                    <!-- GitHub -->
+                    <div
+                        class="absolute bottom-1/4 -right-8 w-12 h-12 glass-panel rounded-full flex items-center justify-center shadow-xl animate-bounce [animation-duration:4.5s] [animation-delay:0.2s] z-20">
+                        <iconify-icon icon="brandico:github" class="text-2xl text-white"></iconify-icon>
+                    </div>
+                    <!-- Analytics/Charts -->
+                    <div
+                        class="absolute top-1/2 -left-8 w-12 h-12 glass-panel rounded-full flex items-center justify-center shadow-xl animate-bounce [animation-duration:3.8s] [animation-delay:0.7s] z-20 -translate-y-1/2">
+                        <iconify-icon icon="solar:chart-2-bold" class="text-2xl text-cyan-400"></iconify-icon>
+                    </div>
+                    <!-- SQL -->
+                    <div
+                        class="absolute -top-4 -right-4 w-12 h-12 glass-panel rounded-full flex items-center justify-center shadow-xl animate-bounce [animation-duration:3.2s] [animation-delay:1.2s] z-20">
+                        <iconify-icon icon="logos:postgresql" class="text-2xl"></iconify-icon>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sobre Mim Section -->
+        <section id="sobre-v2" class="bg-brand-surface/30 border-y border-white/5 py-24">
+            <div class="section-container">
+                <div class="relative w-full group perspective-1000">
+                    <!-- Advanced Lighting Effects -->
+                    <div
+                        class="absolute -top-40 -left-40 w-80 h-80 bg-brand-accent/20 rounded-full blur-[120px] animate-blob">
+                    </div>
+                    <div
+                        class="absolute -bottom-40 -right-40 w-80 h-80 bg-cyan-500/20 rounded-full blur-[120px] animate-blob [animation-delay:2s]">
+                    </div>
+
+                    <!-- Simplified Section without clipping card -->
+                    <div class="relative z-10 py-10">
+
+                    <!-- Hero-inspired Premium Frame -->
+                    <div class="relative group perspective-1000">
+                        <!-- Decorative Back Plate (Shadow/Glow) -->
+                        <div class="absolute inset-0 bg-slate-900/40 rounded-[4rem] blur-2xl opacity-40 group-hover:opacity-60 transition-all duration-700"></div>
+
+                        <!-- Main 3D Card -->
+                        <div class="relative z-10 p-10 md:p-16 rounded-[4rem] overflow-hidden border border-white/10 shadow-2xl transition-all duration-700 ease-out transform-gpu transform-style-3d group-hover:rotate-y-12 group-hover:-rotate-x-6 group-hover:scale-[1.03] bg-gradient-to-br from-slate-900 via-slate-950 to-black backdrop-blur-3xl">
+                            
+                            <!-- Glass Overlay (matching home) -->
+                            <div class="absolute inset-0 bg-gradient-to-tr from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+
+                            <!-- Content wrapper with Parallax -->
+                            <div class="flex flex-col gap-12 relative z-10 transform-style-3d">
+                                
+                                <!-- Title Block with Depth -->
+                                <div class="space-y-6 transition-transform duration-700 group-hover:translate-z-20">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-12 h-[1px] bg-brand-accent shadow-[0_0_10px_rgba(99,102,241,0.5)]"></div>
+                                        <h2 class="text-xs font-bold text-brand-accent uppercase tracking-[0.4em] font-mono whitespace-nowrap block">01. Sobre Mim</h2>
+                                    </div>
+                                    <h3 class="text-5xl md:text-7xl font-bold text-white tracking-tighter leading-[0.9]">
+                                        História e <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-brand-secondary">Propósito.</span>
+                                    </h3>
+                                </div>
+
+                                <!-- Text Block with subtle Depth -->
+                                <div class="space-y-14 text-xl text-slate-300 leading-[1.8] font-mono max-w-4xl text-left transition-transform duration-700 group-hover:translate-z-10">
+                                    <p class="text-2xl font-bold text-white">
+                                        Bem-vindo ao meu perfil! 👋
+                                    </p>
+
+                                    <p>
+                                        Aqui você encontrará projetos, estudos e soluções desenvolvidas ao longo da minha
+                                        jornada na tecnologia.
+                                    </p>
+
+                                    <p>
+                                        Tenho interesse especial em <span class="text-brand-accent font-bold">Análise de
+                                            Dados</span>, <span class="text-brand-accent font-bold">Ciência de Dados</span>,
+                                        <span class="text-brand-accent font-bold">Automações</span> e <span
+                                            class="text-brand-accent font-bold">Inteligência Artificial</span>, sempre
+                                        buscando aprender novas tecnologias e aprimorar minhas habilidades por meio de
+                                        projetos práticos e desafios reais.
+                                    </p>
+
+                                    <p>
+                                        Este portfólio reúne experiências, aplicações e estudos voltados para transformar
+                                        dados e ideias em soluções úteis e eficientes.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 02: Tecnologias e Ferramentas (Crystal Obsidian 3D) -->
+        <section id="skills" class="relative py-32 overflow-hidden bg-black/90">
+            <!-- Ambient 3D Depth Glows -->
+            <div class="absolute -top-[10%] -right-[10%] w-[600px] h-[600px] bg-brand-accent/5 rounded-full blur-[140px] pointer-events-none animate-pulse"></div>
+            <div class="absolute -bottom-[10%] -left-[10%] w-[600px] h-[600px] bg-brand-secondary/5 rounded-full blur-[140px] pointer-events-none animate-pulse" style="animation-delay: 2s;"></div>
+
+            <div class="section-container relative z-10">
+                <!-- Section Header -->
+                <div class="max-w-3xl mb-24 space-y-6" data-aos="fade-up">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-[1px] bg-brand-accent shadow-[0_0_10px_rgba(249,115,22,0.5)]"></div>
+                        <h2 class="text-xs font-bold text-brand-accent uppercase tracking-[0.4em] font-mono">02. Arsenal Tecnológico</h2>
+                    </div>
+                    <h3 class="text-5xl md:text-7xl font-bold text-white tracking-tighter leading-[0.9]">
+                        Caixa de <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-brand-secondary">Ferramentas.</span>
+                    </h3>
+                    <p class="text-brand-muted font-mono text-lg max-w-xl leading-relaxed border-l border-white/10 pl-6">
+                        Uma seleção rigorosa de tecnologias para extrair conhecimento de dados brutos e construir soluções inteligentes.
+                    </p>
+                </div>
+
+                <!-- 3D Master Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 perspective-[3000px]">
+                    
+                    <!-- 1. Linguagens -->
+                    <div class="group relative h-[420px] transform-style-3d transition-all duration-700 hover:rotate-y-12 hover:-rotate-x-6 hover:translate-z-10">
+                        <div class="absolute inset-0 bg-blue-500/10 rounded-[3.5rem] blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 translate-y-8"></div>
+                        <div class="relative h-full p-12 rounded-[3.5rem] border border-white/10 bg-slate-900/60 backdrop-blur-3xl shadow-2xl transition-all duration-700 group-hover:border-blue-500/50 flex flex-col justify-between overflow-hidden">
+                            <div class="absolute inset-0 rounded-[3.5rem] border-t border-l border-white/20 pointer-events-none opacity-40 group-hover:opacity-100 transition-opacity"></div>
+                            <div>
+                                <div class="mb-10 w-16 h-16 relative transform rotate-45 border-2 border-blue-500/40 bg-blue-500/5 flex items-center justify-center group-hover:scale-110 group-hover:rotate-[225deg] transition-all duration-1000 shadow-[0_0_30px_rgba(59,130,246,0.3)]">
+                                    <iconify-icon icon="solar:code-bold" class="text-3xl text-blue-400 transform -rotate-45 group-hover:-rotate-[225deg] transition-all duration-1000"></iconify-icon>
+                                </div>
+                                <h4 class="text-2xl font-bold text-white mb-8 tracking-tight flex items-center gap-3">
+                                    <span class="text-blue-500 font-mono text-sm opacity-50">01.</span> Linguagens
+                                </h4>
+                                <ul class="space-y-4">
+                                    <li class="flex items-center gap-3 text-brand-muted hover:text-white transition-all font-mono text-sm translate-x-0 hover:translate-x-2">
+                                        <iconify-icon icon="simple-icons:python" class="text-xl text-[#3776AB]"></iconify-icon> Python
+                                    </li>
+                                    <li class="flex items-center gap-3 text-brand-muted hover:text-white transition-all font-mono text-sm translate-x-0 hover:translate-x-2">
+                                        <iconify-icon icon="simple-icons:postgresql" class="text-xl text-[#4169E1]"></iconify-icon> SQL
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="h-1.5 w-0 bg-gradient-to-r from-blue-500 to-transparent group-hover:w-full transition-all duration-1000 rounded-full opacity-60"></div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Análise -->
+                    <div class="group relative h-[420px] transform-style-3d transition-all duration-700 hover:rotate-y-12 hover:-rotate-x-6 hover:translate-z-10 delay-75">
+                        <div class="absolute inset-0 bg-brand-accent/10 rounded-[3.5rem] blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 translate-y-8"></div>
+                        <div class="relative h-full p-12 rounded-[3.5rem] border border-white/10 bg-slate-900/60 backdrop-blur-3xl shadow-2xl transition-all duration-700 group-hover:border-brand-accent/50 flex flex-col justify-between overflow-hidden">
+                            <div class="absolute inset-0 rounded-[3.5rem] border-t border-l border-white/20 pointer-events-none opacity-40 group-hover:opacity-100 transition-opacity"></div>
+                            <div>
+                                <div class="mb-10 w-16 h-16 relative transform rotate-45 border-2 border-brand-accent/40 bg-brand-accent/5 flex items-center justify-center group-hover:scale-110 group-hover:rotate-[225deg] transition-all duration-1000 shadow-[0_0_30px_rgba(249,115,22,0.3)]">
+                                    <iconify-icon icon="solar:chart-2-bold" class="text-3xl text-brand-accent transform -rotate-45 group-hover:-rotate-[225deg] transition-all duration-1000"></iconify-icon>
+                                </div>
+                                <h4 class="text-2xl font-bold text-white mb-8 tracking-tight flex items-center gap-3">
+                                    <span class="text-brand-accent font-mono text-sm opacity-50">02.</span> Análise
+                                </h4>
+                                <ul class="space-y-4">
+                                    <li class="flex items-center gap-3 text-brand-muted hover:text-white transition-all font-mono text-sm translate-x-0 hover:translate-x-2">
+                                        <iconify-icon icon="simple-icons:pandas" class="text-xl text-[#150458]"></iconify-icon> Pandas
+                                    </li>
+                                    <li class="flex items-center gap-3 text-brand-muted hover:text-white transition-all font-mono text-sm translate-x-0 hover:translate-x-2">
+                                        <iconify-icon icon="simple-icons:numpy" class="text-xl text-[#4DABCF]"></iconify-icon> NumPy
+                                    </li>
+                                    <li class="flex items-center gap-3 text-brand-muted hover:text-white transition-all font-mono text-sm translate-x-0 hover:translate-x-2">
+                                        <iconify-icon icon="simple-icons:microsoftexcel" class="text-xl text-[#217346]"></iconify-icon> Excel
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="h-1.5 w-0 bg-gradient-to-r from-brand-accent to-transparent group-hover:w-full transition-all duration-1000 rounded-full opacity-60"></div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Visualização -->
+                    <div class="group relative h-[420px] transform-style-3d transition-all duration-700 hover:rotate-y-12 hover:-rotate-x-6 hover:translate-z-10 delay-150">
+                        <div class="absolute inset-0 bg-cyan-500/10 rounded-[3.5rem] blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 translate-y-8"></div>
+                        <div class="relative h-full p-12 rounded-[3.5rem] border border-white/10 bg-slate-900/60 backdrop-blur-3xl shadow-2xl transition-all duration-700 group-hover:border-cyan-500/50 flex flex-col justify-between overflow-hidden">
+                            <div class="absolute inset-0 rounded-[3.5rem] border-t border-l border-white/20 pointer-events-none opacity-40 group-hover:opacity-100 transition-opacity"></div>
+                            <div>
+                                <div class="mb-10 w-16 h-16 relative transform rotate-45 border-2 border-cyan-500/40 bg-cyan-500/5 flex items-center justify-center group-hover:scale-110 group-hover:rotate-[225deg] transition-all duration-1000 shadow-[0_0_30px_rgba(6,182,212,0.3)]">
+                                    <iconify-icon icon="solar:graph-up-bold" class="text-3xl text-cyan-400 transform -rotate-45 group-hover:-rotate-[225deg] transition-all duration-1000"></iconify-icon>
+                                </div>
+                                <h4 class="text-2xl font-bold text-white mb-8 tracking-tight flex items-center gap-3">
+                                    <span class="text-cyan-500 font-mono text-sm opacity-50">03.</span> Visualização
+                                </h4>
+                                <ul class="space-y-4">
+                                    <li class="flex items-center gap-3 text-brand-muted hover:text-white transition-all font-mono text-sm translate-x-0 hover:translate-x-2">
+                                        <iconify-icon icon="simple-icons:powerbi" class="text-xl text-[#F2C811]"></iconify-icon> Power BI
+                                    </li>
+                                    <li class="flex items-center gap-3 text-brand-muted hover:text-white transition-all font-mono text-sm translate-x-0 hover:translate-x-2">
+                                        <iconify-icon icon="material-symbols:analytics" class="text-xl text-[#11557c]"></iconify-icon> Matplotlib
+                                    </li>
+                                    <li class="flex items-center gap-3 text-brand-muted hover:text-white transition-all font-mono text-sm translate-x-0 hover:translate-x-2">
+                                        <iconify-icon icon="solar:chart-2-bold-duotone" class="text-xl text-cyan-400"></iconify-icon> Seaborn
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="h-1.5 w-0 bg-gradient-to-r from-cyan-500 to-transparent group-hover:w-full transition-all duration-1000 rounded-full opacity-60"></div>
+                        </div>
+                    </div>
+
+                    <!-- 4. IA & ML -->
+                    <div class="group relative h-[420px] transform-style-3d transition-all duration-700 hover:rotate-y-12 hover:-rotate-x-6 hover:translate-z-10 delay-200">
+                        <div class="absolute inset-0 bg-brand-secondary/10 rounded-[3.5rem] blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 translate-y-8"></div>
+                        <div class="relative h-full p-12 rounded-[3.5rem] border border-white/10 bg-slate-900/60 backdrop-blur-3xl shadow-2xl transition-all duration-700 group-hover:border-brand-secondary/50 flex flex-col justify-between overflow-hidden">
+                            <div class="absolute inset-0 rounded-[3.5rem] border-t border-l border-white/20 pointer-events-none opacity-40 group-hover:opacity-100 transition-opacity"></div>
+                            <div>
+                                <div class="mb-10 w-16 h-16 relative transform rotate-45 border-2 border-brand-secondary/40 bg-brand-secondary/5 flex items-center justify-center group-hover:scale-110 group-hover:rotate-[225deg] transition-all duration-1000 shadow-[0_0_30px_rgba(234,88,12,0.3)]">
+                                    <iconify-icon icon="solar:globus-bold" class="text-3xl text-brand-secondary transform -rotate-45 group-hover:-rotate-[225deg] transition-all duration-1000"></iconify-icon>
+                                </div>
+                                <h4 class="text-2xl font-bold text-white mb-8 tracking-tight flex items-center gap-3">
+                                    <span class="text-brand-secondary font-mono text-sm opacity-50">04.</span> IA & ML
+                                </h4>
+                                <ul class="space-y-4">
+                                    <li class="flex items-center gap-3 text-brand-muted hover:text-white transition-all font-mono text-sm translate-x-0 hover:translate-x-2">
+                                        <iconify-icon icon="simple-icons:scikitlearn" class="text-xl text-[#F7931E]"></iconify-icon> Scikit-Learn
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="h-1.5 w-0 bg-gradient-to-r from-brand-secondary to-transparent group-hover:w-full transition-all duration-1000 rounded-full opacity-60"></div>
+                        </div>
+                    </div>
+
+                    <!-- 5. Automações -->
+                    <div class="group relative h-[420px] transform-style-3d transition-all duration-700 hover:rotate-y-12 hover:-rotate-x-6 delay-[250ms]">
+                        <div class="absolute inset-0 bg-purple-500/10 rounded-[3.5rem] blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 translate-y-8"></div>
+                        <div class="relative h-full p-12 rounded-[3.5rem] border border-white/10 bg-slate-900/60 backdrop-blur-3xl shadow-2xl transition-all duration-700 group-hover:border-purple-500/50 flex flex-col justify-between overflow-hidden">
+                            <div class="absolute inset-0 rounded-[3.5rem] border-t border-l border-white/20 pointer-events-none opacity-40 group-hover:opacity-100 transition-opacity"></div>
+                            <div>
+                                <div class="mb-10 w-16 h-16 relative transform rotate-45 border-2 border-purple-500/40 bg-purple-500/5 flex items-center justify-center group-hover:scale-110 group-hover:rotate-[225deg] transition-all duration-1000 shadow-[0_0_30px_rgba(168,85,247,0.3)]">
+                                    <iconify-icon icon="solar:settings-minimalistic-bold" class="text-3xl text-purple-400 transform -rotate-45 group-hover:-rotate-[225deg] transition-all duration-1000"></iconify-icon>
+                                </div>
+                                <h4 class="text-2xl font-bold text-white mb-8 tracking-tight flex items-center gap-3">
+                                    <span class="text-purple-500 font-mono text-sm opacity-50">05.</span> Automações
+                                </h4>
+                                <ul class="space-y-4">
+                                    <li class="flex items-center gap-3 text-brand-muted hover:text-white transition-all font-mono text-sm translate-x-0 hover:translate-x-2">
+                                        <iconify-icon icon="solar:mouse-circle-bold" class="text-xl text-purple-500"></iconify-icon> PyAutoGUI
+                                    </li>
+                                    <li class="flex items-center gap-3 text-brand-muted hover:text-white transition-all font-mono text-sm translate-x-0 hover:translate-x-2">
+                                        <iconify-icon icon="simple-icons:selenium" class="text-xl text-[#43B02A]"></iconify-icon> Selenium
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="h-1.5 w-0 bg-gradient-to-r from-purple-500 to-transparent group-hover:w-full transition-all duration-1000 rounded-full opacity-60"></div>
+                        </div>
+                    </div>
+
+                    <!-- 6. Engenharia -->
+                    <div class="group relative h-[420px] transform-style-3d transition-all duration-700 hover:rotate-y-12 hover:-rotate-x-6 delay-[300ms]">
+                        <div class="absolute inset-0 bg-slate-500/10 rounded-[3.5rem] blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 translate-y-8"></div>
+                        <div class="relative h-full p-12 rounded-[3.5rem] border border-white/10 bg-slate-900/60 backdrop-blur-3xl shadow-2xl transition-all duration-700 group-hover:border-slate-500/50 flex flex-col justify-between overflow-hidden">
+                            <div class="absolute inset-0 rounded-[3.5rem] border-t border-l border-white/20 pointer-events-none opacity-40 group-hover:opacity-100 transition-opacity"></div>
+                            <div>
+                                <div class="mb-10 w-16 h-16 relative transform rotate-45 border-2 border-slate-500/40 bg-slate-900/10 flex items-center justify-center group-hover:scale-110 group-hover:rotate-[225deg] transition-all duration-1000 shadow-[0_0_30px_rgba(100,116,139,0.3)]">
+                                    <iconify-icon icon="solar:settings-bold" class="text-3xl text-slate-400 transform -rotate-45 group-hover:-rotate-[225deg] transition-all duration-1000"></iconify-icon>
+                                </div>
+                                <h4 class="text-2xl font-bold text-white mb-8 tracking-tight flex items-center gap-3">
+                                    <span class="text-slate-400 font-mono text-sm opacity-50">06.</span> Engenharia
+                                </h4>
+                                <ul class="space-y-4">
+                                    <li class="flex items-center gap-3 text-brand-muted hover:text-white transition-all font-mono text-sm translate-x-0 hover:translate-x-2">
+                                        <iconify-icon icon="simple-icons:git" class="text-xl text-[#F05032]"></iconify-icon> Git
+                                    </li>
+                                    <li class="flex items-center gap-3 text-brand-muted hover:text-white transition-all font-mono text-sm translate-x-0 hover:translate-x-2">
+                                        <iconify-icon icon="simple-icons:github" class="text-xl text-white"></iconify-icon> GitHub
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="h-1.5 w-0 bg-gradient-to-r from-slate-500 to-transparent group-hover:w-full transition-all duration-1000 rounded-full opacity-60"></div>
+                        </div>
+                    </div>
+
+                    <!-- 7. Deploy e Aplicações -->
+                    <div class="group relative h-[420px] transform-style-3d transition-all duration-700 hover:rotate-y-12 hover:-rotate-x-6 delay-[350ms]">
+                        <div class="absolute inset-0 bg-indigo-500/10 rounded-[3.5rem] blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 translate-y-8"></div>
+                        <div class="relative h-full p-12 rounded-[3.5rem] border border-white/10 bg-slate-900/60 backdrop-blur-3xl shadow-2xl transition-all duration-700 group-hover:border-indigo-500/50 flex flex-col justify-between overflow-hidden">
+                            <div class="absolute inset-0 rounded-[3.5rem] border-t border-l border-white/20 pointer-events-none opacity-40 group-hover:opacity-100 transition-opacity"></div>
+                            <div>
+                                <div class="mb-10 w-16 h-16 relative transform rotate-45 border-2 border-indigo-500/40 bg-indigo-500/5 flex items-center justify-center group-hover:scale-110 group-hover:rotate-[225deg] transition-all duration-1000 shadow-[0_0_30px_rgba(99,102,241,0.3)]">
+                                    <iconify-icon icon="solar:rocket-bold" class="text-3xl text-indigo-400 transform -rotate-45 group-hover:-rotate-[225deg] transition-all duration-1000"></iconify-icon>
+                                </div>
+                                <h4 class="text-2xl font-bold text-white mb-8 tracking-tight flex items-center gap-3">
+                                    <span class="text-indigo-500 font-mono text-sm opacity-50">07.</span> Deploy e Aplicações
+                                </h4>
+                                <ul class="space-y-4">
+                                    <li class="flex items-center gap-3 text-brand-muted hover:text-white transition-all font-mono text-sm translate-x-0 hover:translate-x-2">
+                                        <iconify-icon icon="logos:streamlit" class="text-xl"></iconify-icon> Streamlit
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="h-1.5 w-0 bg-gradient-to-r from-indigo-500 to-transparent group-hover:w-full transition-all duration-1000 rounded-full opacity-60"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Projetos Section -->
+        <!-- 03. Projetos Section (Crystal Obsidian 3D) -->
+        <section id="projetos" class="relative py-32 overflow-hidden bg-black/95">
+            <!-- Depth Ambient Glows -->
+            <div class="absolute top-[40%] -right-[10%] w-[600px] h-[600px] bg-brand-accent/5 rounded-full blur-[140px] pointer-events-none animate-pulse"></div>
+            <div class="absolute bottom-[10%] -left-[10%] w-[500px] h-[500px] bg-cyan-500/5 rounded-full blur-[120px] pointer-events-none animate-pulse" style="animation-delay: 3s;"></div>
+
+            <div class="section-container relative z-10">
+                <!-- Header (Consistent with Sec 01 & 02) -->
+                <div class="max-w-3xl mb-24 space-y-6" data-aos="fade-up">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-[1px] bg-brand-accent shadow-[0_0_10px_rgba(249,115,22,0.5)]"></div>
+                        <h2 class="text-xs font-bold text-brand-accent uppercase tracking-[0.4em] font-mono">03. Portfólio</h2>
+                    </div>
+                    <h3 class="text-5xl md:text-7xl font-bold text-white tracking-tighter leading-[0.9]">
+                        Projetos em <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-brand-secondary">Destaque.</span>
+                    </h3>
+                    <p class="text-brand-muted font-mono text-lg max-w-xl leading-relaxed border-l border-white/10 pl-6">
+                        Uma vitrine de soluções data-driven, onde dados se transformam em estratégias e inteligência aplicada ao negócio.
+                    </p>
+                </div>
+
+                <!-- 3D Project Master Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 perspective-[3000px]">
+                    
+                    <!-- Projeto 01: Teste A/B -->
+                    <div class="group relative h-[550px] transform-style-3d transition-all duration-1000 hover:rotate-y-12 hover:-rotate-x-6" data-aos="fade-up">
+                        <div class="relative h-full rounded-[3.5rem] border border-white/10 bg-slate-900/40 backdrop-blur-3xl overflow-hidden flex flex-col transition-all duration-700 group-hover:border-brand-accent/40 group-hover:shadow-[0_0_50px_rgba(249,115,22,0.1)]">
+                            <!-- Image Container with Parallax -->
+                            <div class="h-64 overflow-hidden relative">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 to-transparent z-10 opacity-60"></div>
+                                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800" alt="Marketing Analysis" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                                <div class="absolute top-8 left-8 z-20 flex gap-2">
+                                    <span class="bg-brand-accent/90 backdrop-blur-md text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest shadow-xl">Estatística</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Content -->
+                            <div class="p-10 flex-grow flex flex-col justify-between transform-style-3d transition-transform duration-700 group-hover:translate-z-10">
+                                <div class="space-y-4">
+                                    <h4 class="text-2xl font-bold text-white tracking-tight group-hover:text-brand-accent transition-colors">Teste A/B de Campanha Marketing</h4>
+                                    <p class="text-slate-400 text-sm font-mono leading-relaxed line-clamp-3">Avaliar se existe diferença estatisticamente significativa na taxa de conversão entre os grupos A e B da campanha de marketing.</p>
+                                </div>
+
+                                <div class="flex items-center justify-between pt-8 border-t border-white/5">
+                                    <div class="flex flex-wrap gap-2.5 max-w-[80%] items-center">
+                                        <iconify-icon icon="simple-icons:python" title="Python" class="text-xl text-[#3776AB] opacity-70 hover:opacity-100 transition-opacity"></iconify-icon>
+                                        <iconify-icon icon="simple-icons:pandas" title="Pandas" class="text-xl text-[#150458] opacity-70 hover:opacity-100 transition-opacity"></iconify-icon>
+                                        <iconify-icon icon="simple-icons:numpy" title="NumPy" class="text-xl text-[#013243] opacity-70 hover:opacity-100 transition-opacity"></iconify-icon>
+                                        <iconify-icon icon="devicon:matplotlib" title="Matplotlib" class="text-xl opacity-70 hover:opacity-100 transition-opacity"></iconify-icon>
+                                        <iconify-icon icon="devicon:seaborn" title="Seaborn" class="text-xl opacity-70 hover:opacity-100 transition-opacity"></iconify-icon>
+                                        <iconify-icon icon="simple-icons:scipy" title="SciPy" class="text-xl text-[#8CAAEE] opacity-70 hover:opacity-100 transition-opacity"></iconify-icon>
+                                        <iconify-icon icon="simple-icons:visualstudiocode" title="VS Code" class="text-xl text-[#007ACC] opacity-70 hover:opacity-100 transition-opacity"></iconify-icon>
+                                        <iconify-icon icon="simple-icons:git" title="Git" class="text-xl text-[#F05032] opacity-70 hover:opacity-100 transition-opacity"></iconify-icon>
+                                        <iconify-icon icon="simple-icons:github" title="GitHub" class="text-xl text-white opacity-70 hover:opacity-100 transition-opacity"></iconify-icon>
+                                    </div>
+                                    <a href="projeto_teste_ab.html" target="_blank" class="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center hover:bg-brand-accent hover:text-white transition-all duration-500 shadow-xl border border-white/10 group-hover:border-brand-accent/50">
+                                        <iconify-icon icon="solar:arrow-right-up-bold" class="text-xl"></iconify-icon>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                </div>
+            </div>
+        </section>
+        <!-- 04. Experiência Section (3D Obsidian Timeline) -->
+        <section id="experiencia" class="relative py-32 overflow-hidden bg-black/90">
+            <!-- Background Elements -->
+            <div class="absolute top-[30%] -left-[10%] w-[600px] h-[600px] bg-brand-accent/5 rounded-full blur-[140px] pointer-events-none"></div>
+            
+            <div class="section-container relative z-10">
+                <!-- Header -->
+                <div class="max-w-3xl mb-24 space-y-6" data-aos="fade-up">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-[1px] bg-brand-accent shadow-[0_0_10px_rgba(249,115,22,0.5)]"></div>
+                        <h2 class="text-xs font-bold text-brand-accent uppercase tracking-[0.4em] font-mono">04. Trajetória</h2>
+                    </div>
+                    <h3 class="text-5xl md:text-6xl font-bold text-white tracking-tighter leading-[0.9]">
+                        Experiência <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-brand-secondary whitespace-nowrap">Profissional.</span>
+                    </h3>
+                </div>
+
+                <!-- Timeline Container -->
+                <div class="relative">
+                    <!-- Vertical Timeline Line -->
+                    <div class="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 h-full w-px bg-gradient-to-b from-brand-accent via-brand-secondary to-transparent opacity-30"></div>
+
+                    <div class="space-y-24">
+                        
+                        <!-- 1. Sicoob -->
+                        <div class="relative flex flex-col md:flex-row items-center justify-between" data-aos="fade-right">
+                            <div class="hidden md:block w-[45%]"></div>
+                            <div class="absolute left-0 md:left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-brand-accent shadow-[0_0_20px_rgba(249,115,22,0.8)] z-20 border-4 border-black"></div>
+                            <div class="w-full md:w-[45%] group">
+                                <div class="p-10 rounded-[2.5rem] border border-white/10 bg-slate-900/40 backdrop-blur-3xl transition-all duration-700 group-hover:border-brand-accent/50 group-hover:translate-y-[-10px] shadow-2xl relative overflow-hidden">
+                                    <div class="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
+                                        <iconify-icon icon="solar:case-minimalistic-bold" class="text-6xl text-white"></iconify-icon>
+                                    </div>
+                                    <span class="text-brand-accent font-mono text-xs font-bold uppercase tracking-widest mb-4 block">Dez 2024 — Atual</span>
+                                    <h4 class="text-2xl font-bold text-white mb-1">Assistente de Business Intelligence</h4>
+                                    <p class="text-brand-muted font-bold text-sm mb-6">Sicoob • Frutal, MG</p>
+                                    <p class="text-slate-400 text-sm leading-relaxed mb-8">Desenvolvimento de dashboards estratégicos e automação de processos para otimização de rotinas analíticas.</p>
+                                    <div class="flex flex-wrap gap-2 mb-8">
+                                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-[10px] font-mono text-white">Power BI</span>
+                                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-[10px] font-mono text-white">Python</span>
+                                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-[10px] font-mono text-white">Cognos</span>
+                                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-[10px] font-mono text-white">VBA</span>
+                                    </div>
+                                    <div class="space-y-3">
+                                        <div class="flex items-start gap-3">
+                                            <iconify-icon icon="solar:check-circle-bold" class="text-brand-accent mt-1"></iconify-icon>
+                                            <span class="text-xs text-slate-300">Redução de tarefas manuais via automação.</span>
+                                        </div>
+                                        <div class="flex items-start gap-3">
+                                            <iconify-icon icon="solar:check-circle-bold" class="text-brand-accent mt-1"></iconify-icon>
+                                            <span class="text-xs text-slate-300">Padronização e confiabilidade de relatórios.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. GRUPO JB -->
+                        <div class="relative flex flex-col md:flex-row-reverse items-center justify-between" data-aos="fade-left">
+                            <div class="hidden md:block w-[45%]"></div>
+                            <div class="absolute left-0 md:left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-brand-secondary shadow-[0_0_20px_rgba(234,88,12,0.8)] z-20 border-4 border-black"></div>
+                            <div class="w-full md:w-[45%] group">
+                                <div class="p-10 rounded-[2.5rem] border border-white/10 bg-slate-900/40 backdrop-blur-3xl transition-all duration-700 group-hover:border-brand-secondary/50 group-hover:translate-y-[-10px] shadow-2xl relative overflow-hidden">
+                                    <span class="text-brand-secondary font-mono text-xs font-bold uppercase tracking-widest mb-4 block">Dez 2023 — Abr 2024</span>
+                                    <h4 class="text-2xl font-bold text-white mb-1">Analista de Remuneração e Benefícios Jr</h4>
+                                    <p class="text-brand-muted font-bold text-sm mb-6">GRUPO JB • Frutal, MG</p>
+                                    <p class="text-slate-400 text-sm leading-relaxed mb-8">Análises corporativas de RH focadas em cargos, salários e indicadores organizacionais para +1000 colaboradores.</p>
+                                    <div class="flex flex-wrap gap-2 mb-8">
+                                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-[10px] font-mono text-white">Excel</span>
+                                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-[10px] font-mono text-white">Power BI</span>
+                                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-[10px] font-mono text-white">Análise de Dados</span>
+                                    </div>
+                                    <div class="space-y-3">
+                                        <div class="flex items-start gap-3">
+                                            <iconify-icon icon="solar:check-circle-bold" class="text-brand-secondary mt-1"></iconify-icon>
+                                            <span class="text-xs text-slate-300">Melhoria no acompanhamento de indicadores de RH.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. Cervejaria Cidade Imperial -->
+                        <div class="relative flex flex-col md:flex-row items-center justify-between" data-aos="fade-right">
+                            <div class="hidden md:block w-[45%]"></div>
+                            <div class="absolute left-0 md:left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-cyan-500 shadow-[0_0_20px_rgba(6,182,212,0.8)] z-20 border-4 border-black"></div>
+                            <div class="w-full md:w-[45%] group">
+                                <div class="p-10 rounded-[2.5rem] border border-white/10 bg-slate-900/40 backdrop-blur-3xl transition-all duration-700 group-hover:border-cyan-500/50 group-hover:translate-y-[-10px] shadow-2xl relative overflow-hidden">
+                                    <span class="text-cyan-400 font-mono text-xs font-bold uppercase tracking-widest mb-4 block">Mai 2022 — Jan 2023</span>
+                                    <h4 class="text-2xl font-bold text-white mb-1">Assistente de Controladoria</h4>
+                                    <p class="text-brand-muted font-bold text-sm mb-6">Cervejaria Cidade Imperial • Frutal, MG</p>
+                                    <p class="text-slate-400 text-sm leading-relaxed mb-8">Acompanhamento orçamentário e validação de informações financeiras via SQL e ERP TOTVS Protheus.</p>
+                                    <div class="flex flex-wrap gap-2 mb-8">
+                                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-[10px] font-mono text-white">SQL</span>
+                                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-[10px] font-mono text-white">TOTVS</span>
+                                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-[10px] font-mono text-white">Excel</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4. Cargill -->
+                        <div class="relative flex flex-col md:flex-row-reverse items-center justify-between" data-aos="fade-left">
+                            <div class="hidden md:block w-[45%]"></div>
+                            <div class="absolute left-0 md:left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-blue-500 shadow-[0_0_20px_rgba(59,130,246,0.8)] z-20 border-4 border-black"></div>
+                            <div class="w-full md:w-[45%] group">
+                                <div class="p-10 rounded-[2.5rem] border border-white/10 bg-slate-900/40 backdrop-blur-3xl transition-all duration-700 group-hover:border-blue-500/50 group-hover:translate-y-[-10px] shadow-2xl relative overflow-hidden">
+                                    <span class="text-blue-400 font-mono text-xs font-bold uppercase tracking-widest mb-4 block">Ago 2021 — Mar 2022</span>
+                                    <h4 class="text-2xl font-bold text-white mb-1">Estágio em Smart Manufacturing</h4>
+                                    <p class="text-brand-muted font-bold text-sm mb-6">Cargill • Uberlândia, MG</p>
+                                    <p class="text-slate-400 text-sm leading-relaxed mb-8">Projetos de Indústria 4.0, análise de dados e dashboards industriais para monitoramento de métricas.</p>
+                                    <div class="flex flex-wrap gap-2 mb-8">
+                                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-[10px] font-mono text-white">Indústria 4.0</span>
+                                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-[10px] font-mono text-white">Power BI</span>
+                                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-[10px] font-mono text-white">Data Analysis</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- 5. Ampère Energias -->
+                        <div class="relative flex flex-col md:flex-row items-center justify-between" data-aos="fade-right">
+                            <div class="hidden md:block w-[45%]"></div>
+                            <div class="absolute left-0 md:left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-slate-500 shadow-[0_0_20px_rgba(100,116,139,0.8)] z-20 border-4 border-black"></div>
+                            <div class="w-full md:w-[45%] group">
+                                <div class="p-10 rounded-[2.5rem] border border-white/10 bg-slate-900/40 backdrop-blur-3xl transition-all duration-700 group-hover:border-slate-400/50 group-hover:translate-y-[-10px] shadow-2xl relative overflow-hidden">
+                                    <span class="text-slate-400 font-mono text-xs font-bold uppercase tracking-widest mb-4 block">Dez 2020 — Jan 2021</span>
+                                    <h4 class="text-2xl font-bold text-white mb-1">Estágio em Suporte</h4>
+                                    <p class="text-brand-muted font-bold text-sm mb-6">Ampère Energias • Ituiutaba, MG</p>
+                                    <p class="text-slate-400 text-sm leading-relaxed mb-8">Atendimento ao cliente e monitoramento operacional de sistemas de produção de energia.</p>
+                                    <div class="flex flex-wrap gap-2 mb-8">
+                                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-[10px] font-mono text-white">Excel</span>
+                                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-[10px] font-mono text-white">Monitoramento</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 6. CEEL -->
+                        <div class="relative flex flex-col md:flex-row-reverse items-center justify-between" data-aos="fade-left">
+                            <div class="hidden md:block w-[45%]"></div>
+                            <div class="absolute left-0 md:left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-indigo-500 shadow-[0_0_20px_rgba(99,102,241,0.8)] z-20 border-4 border-black"></div>
+                            <div class="w-full md:w-[45%] group">
+                                <div class="p-10 rounded-[2.5rem] border border-white/10 bg-slate-900/40 backdrop-blur-3xl transition-all duration-700 group-hover:border-indigo-400/50 group-hover:translate-y-[-10px] shadow-2xl relative overflow-hidden">
+                                    <span class="text-indigo-400 font-mono text-xs font-bold uppercase tracking-widest mb-4 block">Ago 2017 — Jul 2019</span>
+                                    <h4 class="text-2xl font-bold text-white mb-1">Voluntário Empresa Júnior</h4>
+                                    <p class="text-brand-muted font-bold text-sm mb-6">CEEL Consultoria • Ituiutaba, MG</p>
+                                    <p class="text-slate-400 text-sm leading-relaxed mb-8">Gestão de equipes e liderança estratégica na empresa júnior universitária.</p>
+                                    <div class="flex flex-wrap gap-2 mb-8">
+                                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-[10px] font-mono text-white">Liderança</span>
+                                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-[10px] font-mono text-white">Gestão de Equipes</span>
+                                    </div>
+                                    <div class="space-y-3">
+                                        <div class="flex items-start gap-3">
+                                            <iconify-icon icon="solar:check-circle-bold" class="text-indigo-400 mt-1"></iconify-icon>
+                                            <span class="text-xs text-slate-300">Desenvolvimento de habilidades em liderança e gestão.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05. Educação & Certificações Section -->
+        <section id="formacao" class="relative py-32 overflow-hidden bg-black/95">
+            <!-- Background Glows -->
+            <div class="absolute top-[20%] -right-[10%] w-[500px] h-[500px] bg-brand-accent/5 rounded-full blur-[120px] pointer-events-none animate-pulse"></div>
+            <div class="absolute bottom-[20%] -left-[10%] w-[500px] h-[500px] bg-blue-500/5 rounded-full blur-[120px] pointer-events-none animate-pulse" style="animation-delay: 2s;"></div>
+
+            <div class="section-container relative z-10">
+                <!-- Header -->
+                <div class="max-w-3xl mb-24 space-y-6" data-aos="fade-up">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-[1px] bg-brand-accent shadow-[0_0_10px_rgba(249,115,22,0.5)]"></div>
+                        <h2 class="text-xs font-bold text-brand-accent uppercase tracking-[0.4em] font-mono">05. Formação</h2>
+                    </div>
+                    <h3 class="text-5xl md:text-6xl font-bold text-white tracking-tighter leading-[0.9] md:whitespace-nowrap">
+                        Educação & <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-brand-secondary">Certificações.</span>
+                    </h3>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                    
+                    <!-- Lado Esquerdo: Formação Acadêmica -->
+                    <div class="space-y-12">
+                        <div class="flex items-center gap-3 mb-8" data-aos="fade-right">
+                            <iconify-icon icon="solar:square-academic-cap-bold" class="text-3xl text-brand-accent"></iconify-icon>
+                            <h4 class="text-2xl font-bold text-white tracking-tight">Formação Acadêmica</h4>
+                        </div>
+
+                        <!-- Card: Pós 1 -->
+                        <div class="group relative p-8 rounded-[2.5rem] border border-white/10 bg-slate-900/40 backdrop-blur-3xl transition-all duration-700 hover:border-brand-accent/50" data-aos="fade-up">
+                            <div class="absolute -top-4 -right-4 w-12 h-12 rounded-2xl bg-brand-accent flex items-center justify-center shadow-lg transform rotate-12 group-hover:rotate-0 transition-transform">
+                                <iconify-icon icon="solar:star-bold" class="text-xl text-white"></iconify-icon>
+                            </div>
+                            <span class="text-brand-accent font-mono text-[10px] font-bold uppercase tracking-widest mb-2 block">Pós-Graduação</span>
+                            <h5 class="text-xl font-bold text-white mb-1">Ciência de Dados e IA</h5>
+                            <p class="text-slate-400 text-sm font-mono mb-4">Faculdades Prominas • 2023 — 2024</p>
+                            <p class="text-slate-500 text-xs leading-relaxed">Foco em análise avançada de dados, soluções analíticas e modelagem estatística.</p>
+                        </div>
+
+                        <!-- Card: Pós 2 -->
+                        <div class="group relative p-8 rounded-[2.5rem] border border-white/10 bg-slate-900/40 backdrop-blur-3xl transition-all duration-700 hover:border-brand-secondary/50" data-aos="fade-up" data-aos-delay="100">
+                            <span class="text-brand-secondary font-mono text-[10px] font-bold uppercase tracking-widest mb-2 block">Pós-Graduação</span>
+                            <h5 class="text-xl font-bold text-white mb-1">Machine Learning e IA</h5>
+                            <p class="text-slate-400 text-sm font-mono mb-4">Faculdades Prominas • 2023 — 2024</p>
+                            <p class="text-slate-500 text-xs leading-relaxed">Algoritmos supervisionados/não supervisionados e aplicações práticas de ML.</p>
+                        </div>
+
+                        <!-- Card: Bacharelado -->
+                        <div class="group relative p-8 rounded-[2.5rem] border border-white/10 bg-slate-900/40 backdrop-blur-3xl transition-all duration-700 hover:border-blue-500/50" data-aos="fade-up" data-aos-delay="200">
+                            <span class="text-blue-400 font-mono text-[10px] font-bold uppercase tracking-widest mb-2 block">Bacharelado</span>
+                            <h5 class="text-xl font-bold text-white mb-1">Engenharia Elétrica</h5>
+                            <p class="text-slate-400 text-sm font-mono mb-4">UEMG • 2016 — 2021</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="text-[9px] px-2 py-1 bg-white/5 border border-white/10 rounded-md text-slate-400">TCC Publicado</span>
+                                <span class="text-[9px] px-2 py-1 bg-white/5 border border-white/10 rounded-md text-slate-400">Empresa Júnior</span>
+                                <span class="text-[9px] px-2 py-1 bg-white/5 border border-white/10 rounded-md text-slate-400">Monitoria</span>
+                            </div>
+                            <p class="text-slate-500 text-xs leading-relaxed">Base sólida em programação lógica, raciocínio analítico e resolução de problemas complexos.</p>
+                        </div>
+                    </div>
+
+                    <!-- Lado Direito: Certificações -->
+                    <div class="space-y-12">
+                        <div class="flex items-center gap-3 mb-8" data-aos="fade-left">
+                            <iconify-icon icon="solar:medal-ribbon-bold-duotone" class="text-3xl text-brand-secondary"></iconify-icon>
+                            <h4 class="text-2xl font-bold text-white tracking-tight">Especializações</h4>
+                        </div>
+
+                        <!-- Categorias de Certificados -->
+                        <div class="space-y-8">
+                            
+                            <!-- Categoria: Profissional -->
+                            <div class="p-8 rounded-[2.5rem] border border-white/5 bg-white/[0.02] backdrop-blur-sm" data-aos="fade-left">
+                                <h6 class="text-xs font-bold text-brand-secondary uppercase tracking-widest mb-6 flex items-center gap-2">
+                                    <iconify-icon icon="solar:shield-check-bold" class="text-lg"></iconify-icon> Certificações de Mercado
+                                </h6>
+                                <div class="flex items-center gap-6">
+                                    <div class="w-16 h-16 rounded-2xl bg-brand-secondary/10 flex items-center justify-center border border-brand-secondary/20 shadow-[0_0_20px_rgba(234,88,12,0.1)]">
+                                        <span class="font-bold text-brand-secondary text-xs uppercase">ANBIMA</span>
+                                    </div>
+                                    <div>
+                                        <h5 class="text-lg font-bold text-white">CPA-10</h5>
+                                        <p class="text-slate-400 text-xs font-mono">Validade: 2030</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer Minimal -->
+        <footer class="relative bg-brand-surface py-12 border-t border-white/5 overflow-hidden">
+            <div class="section-container relative z-10">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                    <p class="text-xs font-mono text-brand-muted uppercase tracking-widest">© 2026 Ricardo Amaral</p>
+                    <div class="flex gap-8">
+                        <a href="https://github.com/Ricardoamp" target="_blank" class="text-xl hover:text-white transition-colors">
+                            <iconify-icon icon="simple-icons:github"></iconify-icon>
+                        </a>
+                        <a href="https://www.linkedin.com/in/ricardo-amp" target="_blank" class="text-xl hover:text-white transition-colors">
+                            <iconify-icon icon="simple-icons:linkedin"></iconify-icon>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+</body>
+
+</html>

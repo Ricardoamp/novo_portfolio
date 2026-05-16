@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste A/B para Campanha de Marketing Digital | Ricardo Amaral</title>
+    <meta name="description"
+        content="Estudo de caso do Teste A/B para Campanha de Marketing Digital desenvolvido por Ricardo Amaral.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Scripts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',
+                            surface: '#1e293b',
+                            accent: '#6366f1',
+                            secondary: '#10b981',
+                            muted: '#94a3b8'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['Geist Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .section-container {
+            max-w: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Glassmorphism Classes */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 2rem;
+        }
+        
+        .code-block {
+            background: #0f172a;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            font-family: 'Geist Mono', monospace;
+            font-size: 0.875rem;
+            color: #e2e8f0;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body class="relative min-h-screen overflow-x-hidden selection:bg-brand-accent selection:text-white">
+
+    <!-- Background Glows -->
+    <div class="fixed top-[-20%] left-[-10%] w-[800px] h-[800px] bg-brand-accent/10 rounded-full blur-[150px] pointer-events-none"></div>
+    <div class="fixed bottom-[-20%] right-[-10%] w-[800px] h-[800px] bg-brand-secondary/10 rounded-full blur-[150px] pointer-events-none"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 transition-all duration-300 py-6 bg-black/50 backdrop-blur-md border-b border-white/5">
+        <div class="section-container flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 text-slate-300 hover:text-white transition-colors font-mono text-sm uppercase tracking-widest">
+                <iconify-icon icon="solar:arrow-left-linear" class="text-xl"></iconify-icon>
+                Voltar ao Portfólio
+            </a>
+            <a href="index.html" class="text-xl font-bold tracking-tighter text-white">RA<span class="text-brand-accent">.</span></a>
+        </div>
+    </nav>
+
+    <main class="relative z-10 pt-40 pb-32">
+        <div class="section-container">
+            
+            <!-- Hero -->
+            <div class="max-w-4xl mx-auto text-center mb-24">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-brand-accent text-xs font-mono uppercase tracking-widest mb-6">
+                    <iconify-icon icon="solar:chart-square-bold-duotone"></iconify-icon> Estudo de Caso
+                </div>
+                <h1 class="text-4xl md:text-6xl font-extrabold tracking-tighter text-white mb-6 leading-tight">
+                    Teste A/B para Campanha de <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-brand-secondary">Marketing Digital</span>
+                </h1>
+                <p class="text-xl text-slate-400 leading-relaxed mb-10">
+                    Uma análise estatística completa de um experimento de Teste A/B realizado em campanhas de Marketing Digital.
+                </p>
+                <div class="flex justify-center">
+                    <a href="https://github.com/Ricardoamp/teste_AB_campanha_marketing" target="_blank" class="group relative px-8 py-4 bg-white/5 border border-white/10 hover:bg-white/10 text-white font-bold rounded-2xl transition-all duration-500 hover:scale-105 flex items-center gap-3 overflow-hidden shadow-xl">
+                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+                        <iconify-icon icon="simple-icons:github" class="text-xl"></iconify-icon>
+                        Ver Projeto Completo no GitHub
+                    </a>
+                </div>
+            </div>
+
+            <!-- Content Grid -->
+            <div class="max-w-4xl mx-auto space-y-16">
+
+                <!-- Sobre o Projeto & Objetivo -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="glass-card p-10">
+                        <div class="flex items-center gap-3 mb-6">
+                            <iconify-icon icon="solar:info-circle-bold-duotone" class="text-2xl text-brand-accent"></iconify-icon>
+                            <h2 class="text-2xl font-bold text-white">Sobre o Projeto</h2>
+                        </div>
+                        <p class="text-slate-400 leading-relaxed mb-4">
+                            A empresa responsável pela campanha realizou anúncios de um produto digital em diferentes regiões geográficas e desejava entender se existia diferença significativa na taxa de conversão entre os grupos analisados.
+                        </p>
+                        <p class="text-slate-400 leading-relaxed">
+                            O projeto foi desenvolvido para explorar dados, visualizar comportamentos, validar hipóteses, escolher testes adequados e gerar conclusões baseadas em evidências.
+                        </p>
+                    </div>
+
+                    <div class="glass-card p-10">
+                        <div class="flex items-center gap-3 mb-6">
+                            <iconify-icon icon="solar:target-bold-duotone" class="text-2xl text-brand-secondary"></iconify-icon>
+                            <h2 class="text-2xl font-bold text-white">Objetivo</h2>
+                        </div>
+                        <p class="text-slate-400 leading-relaxed mb-6">
+                            Avaliar se existe diferença estatisticamente significativa na taxa de conversão entre os grupos A e B da campanha de marketing.
+                        </p>
+                        <div class="p-6 rounded-2xl bg-brand-secondary/10 border border-brand-secondary/20">
+                            <p class="text-white font-medium text-lg italic text-center">
+                                "A região geográfica dos usuários influencia a conversão da campanha?"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tecnologias e Estrutura -->
+                <div class="glass-card p-10">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                        <div>
+                            <div class="flex items-center gap-3 mb-6">
+                                <iconify-icon icon="solar:programming-bold-duotone" class="text-2xl text-cyan-400"></iconify-icon>
+                                <h2 class="text-xl font-bold text-white">Tecnologias Utilizadas</h2>
+                            </div>
+                            <div class="flex flex-wrap gap-3">
+                                <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm font-mono text-white flex items-center gap-2"><iconify-icon icon="simple-icons:python" class="text-[#3776AB]"></iconify-icon> Python</span>
+                                <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm font-mono text-white flex items-center gap-2"><iconify-icon icon="simple-icons:pandas" class="text-[#150458]"></iconify-icon> Pandas</span>
+                                <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm font-mono text-white flex items-center gap-2"><iconify-icon icon="simple-icons:numpy" class="text-[#013243]"></iconify-icon> NumPy</span>
+                                <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm font-mono text-white flex items-center gap-2"><iconify-icon icon="devicon:matplotlib" class="text-lg"></iconify-icon> Matplotlib</span>
+                                <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm font-mono text-white flex items-center gap-2"><iconify-icon icon="devicon:seaborn" class="text-lg"></iconify-icon> Seaborn</span>
+                                <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm font-mono text-white flex items-center gap-2"><iconify-icon icon="simple-icons:scipy" class="text-[#8CAAEE]"></iconify-icon> SciPy</span>
+                                <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm font-mono text-white flex items-center gap-2"><iconify-icon icon="simple-icons:visualstudiocode" class="text-[#007ACC]"></iconify-icon> VS Code</span>
+                                <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm font-mono text-white flex items-center gap-2"><iconify-icon icon="simple-icons:git" class="text-[#F05032]"></iconify-icon> Git</span>
+                                <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-xl text-sm font-mono text-white flex items-center gap-2"><iconify-icon icon="simple-icons:github" class="text-white"></iconify-icon> GitHub</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-3 mb-6">
+                                <iconify-icon icon="solar:folder-with-files-bold-duotone" class="text-2xl text-amber-400"></iconify-icon>
+                                <h2 class="text-xl font-bold text-white">Estrutura do Projeto</h2>
+                            </div>
+                            <pre class="code-block text-emerald-400">├── data/
+│   └── dataset.csv
+├── teste_ab.ipynb
+└── README.md</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Etapas de Desenvolvimento -->
+                <div class="space-y-8">
+                    <h2 class="text-3xl font-bold text-white mb-8 text-center tracking-tight">Etapas do Projeto</h2>
+
+                    <!-- Carga e Limpeza -->
+                    <div class="glass-card p-10">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-10 h-10 rounded-xl bg-brand-accent/20 flex items-center justify-center text-brand-accent font-bold">1</div>
+                            <h3 class="text-2xl font-bold text-white">Carregamento e Limpeza de Dados</h3>
+                        </div>
+                        <p class="text-slate-400 leading-relaxed mb-6">
+                            Os dados foram carregados a partir de um arquivo CSV contendo informações sobre o grupo do experimento, conversão e dados geográficos. Uma cópia do dataset foi criada para garantir integridade.
+                        </p>
+                        <pre class="code-block mb-4"><span class="text-pink-400">import</span> pandas <span class="text-pink-400">as</span> pd
+
+df = pd.read_csv(<span class="text-green-400">'./data/dataset.csv'</span>)
+df1 = df.copy()</pre>
+                    </div>
+
+                    <!-- Exploratória e Vis -->
+                    <div class="glass-card p-10">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-10 h-10 rounded-xl bg-brand-secondary/20 flex items-center justify-center text-brand-secondary font-bold">2</div>
+                            <h3 class="text-2xl font-bold text-white">Exploração e Visualização</h3>
+                        </div>
+                        <p class="text-slate-400 leading-relaxed mb-6">
+                            Foi realizada uma análise para compreender a estrutura do dataset (usando <code>shape()</code> e <code>head()</code>). Em seguida, construída uma visualização geográfica dos grupos utilizando latitude e longitude (<code>plt.scatter()</code>) para identificar padrões regionais.
+                        </p>
+                    </div>
+
+                    <!-- Modelagem -->
+                    <div class="glass-card p-10">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center text-blue-400 font-bold">3</div>
+                            <h3 class="text-2xl font-bold text-white">Modelagem Estatística</h3>
+                        </div>
+                        <p class="text-slate-400 leading-relaxed mb-6">
+                            A modelagem validou se as diferenças observadas possuíam significância. Calculou-se a média de conversão para cada grupo:
+                        </p>
+                        <pre class="code-block mb-8">taxa_conversao = df4.groupby(<span class="text-green-400">'grupo'</span>)[<span class="text-green-400">'conversao'</span>].mean()
+grupo_A = df4[df4[<span class="text-green-400">'grupo'</span>]==<span class="text-green-400">'A'</span>]
+grupo_B = df4[df4[<span class="text-green-400">'grupo'</span>]==<span class="text-green-400">'B'</span>]</pre>
+
+                        <h4 class="text-lg font-bold text-white mb-4">Suposições Estatísticas</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                            <div class="p-6 bg-white/5 border border-white/10 rounded-2xl">
+                                <h5 class="text-white font-bold mb-2 flex items-center gap-2"><iconify-icon icon="solar:close-circle-bold" class="text-red-400"></iconify-icon> Normalidade</h5>
+                                <p class="text-slate-400 text-sm">Teste Shapiro-Wilk: P-valor < 0.05. Distribuição não normal.</p>
+                            </div>
+                            <div class="p-6 bg-white/5 border border-white/10 rounded-2xl">
+                                <h5 class="text-white font-bold mb-2 flex items-center gap-2"><iconify-icon icon="solar:check-circle-bold" class="text-brand-secondary"></iconify-icon> Homogeneidade</h5>
+                                <p class="text-slate-400 text-sm">Teste Levene: P-valor > 0.05. Variâncias homogêneas.</p>
+                            </div>
+                        </div>
+
+                        <div class="p-6 bg-brand-accent/10 border border-brand-accent/20 rounded-2xl">
+                            <h4 class="text-white font-bold mb-2">Teste Escolhido: Mann-Whitney U</h4>
+                            <p class="text-slate-400 text-sm mb-4">
+                                Como os dados não possuem distribuição normal, o Teste t de Student não era adequado. Utilizamos o teste não paramétrico de Mann-Whitney U para comparar os grupos.
+                            </p>
+                            <pre class="code-block">if p_val_mw < alpha:
+    print("Rejeitamos a hipótese nula")
+else:
+    print("Não rejeitamos a hipótese nula")</pre>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conclusão -->
+                <div class="glass-card p-12 text-center relative overflow-hidden">
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-[300px] h-[300px] bg-brand-secondary/20 rounded-full blur-[80px] pointer-events-none"></div>
+                    <iconify-icon icon="solar:flag-bold-duotone" class="text-6xl text-brand-secondary mb-6 relative z-10"></iconify-icon>
+                    <h2 class="text-3xl font-bold text-white mb-6 relative z-10">Conclusão Final</h2>
+                    <p class="text-xl text-slate-300 leading-relaxed max-w-2xl mx-auto relative z-10">
+                        Com base em toda a análise estatística realizada, não foram encontradas evidências suficientes para afirmar que existe diferença significativa na taxa de conversão entre os grupos analisados.
+                    </p>
+                    <div class="mt-8 p-6 bg-black/40 rounded-2xl border border-white/10 relative z-10 inline-block">
+                        <p class="text-white font-bold">
+                            "A região geográfica dos usuários não apresentou influência significativa na taxa de conversão da campanha."
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-surface py-12 border-t border-white/5">
+        <div class="section-container text-center">
+            <p class="text-xs font-mono text-brand-muted uppercase tracking-widest">© 2026 Ricardo Amaral — Cientista de Dados</p>
+        </div>
+    </footer>
+
+</body>
+</html>
